@@ -100,7 +100,6 @@ function startGame() {
   board.replaceChildren();
   board.dataset.count = String(cardCount);
   deck.forEach((transport, index) => board.append(makeCard(transport, index)));
-  cardCountSelect.disabled = true;
   startButton.textContent = "Recomeçar";
   message.textContent = `Encontre os ${pairCount} pares de meios de transporte.`;
   startTimer();
@@ -156,12 +155,23 @@ function checkForWin() {
 
   window.clearInterval(timerId);
   gameStarted = false;
-  cardCountSelect.disabled = false;
   startButton.textContent = "Jogar novamente";
   message.textContent = `Tabuleiro completo em ${moves} tentativas e ${formatTime(seconds)}. Escolha outro nível ou jogue de novo!`;
 }
 
 startButton.addEventListener("click", startGame);
 cardCountSelect.addEventListener("change", () => {
-  if (!gameStarted) message.textContent = "Nível escolhido. Pressione Começar quando estiver pronto.";
+  window.clearInterval(timerId);
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matchedPairs = 0;
+  seconds = 0;
+  gameStarted = false;
+  board.replaceChildren();
+  delete board.dataset.count;
+  updateStats();
+  startButton.textContent = "Começar";
+  message.textContent = `Nível alterado para ${cardCountSelect.value} cartas. Clique em Começar para iniciar.`;
 });
