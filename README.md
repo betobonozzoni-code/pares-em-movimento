@@ -2,6 +2,8 @@
 
 Jogo da memória sobre meios de transporte, feito com HTML, CSS e JavaScript para o curso de Jogo Digitais.
 
+Acessar: https://betobonozzoni-code.github.io/pares-em-movimento/
+
 ## Como abrir
 
 Abra `index.html` em um navegador. Escolha 8, 10 ou 12 cartas e pressione **Começar**.
